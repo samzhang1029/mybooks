@@ -1,13 +1,13 @@
 {
-  "version": "26.1111.21308",
+  "version": "26.1209.32027",
   "source": {
-    "file": "OpenAI.Codex_26.1111.2228.0_x64__2p2nqsd0c76g0.Msix",
-    "bytes": 1057802768,
-    "sha256": "9af8619e929f00369a47326717f9515205a0e25dd409bc4c29af62c74c1ed898",
+    "file": "OpenAI.Codex_26.1209.4107.0_x64__2p2nqsd0c76g0.Msix",
+    "bytes": 773648932,
+    "sha256": "1aa8ffb21f9fe42cacc6070af23359938aa4dab2279f2e13c923f5caa6850127",
     "architecture": "x64",
-    "codexVersion": "26.1111.21308",
-    "backendVersion": "0.169.0-alpha.11.1",
-    "windowsPackageVersion": "26.1111.2228.0"
+    "codexVersion": "26.1209.32027",
+    "backendVersion": "0.177.3",
+    "windowsPackageVersion": "26.1209.4107.0"
   },
   "parts": []
 }

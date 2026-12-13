@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - codex-portable-26.1111.21308
+      - codex-portable-26.1209.32027
 
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
         working-directory: windows-codex
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node download-latest-codex.mjs --tag codex-app-26.1111.21308
+        run: node download-latest-codex.mjs --tag codex-app-26.1209.32027
 
       - name: Build and verify portable ZIP
         shell: pwsh
@@ -41,7 +41,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path C:\CodexZipTest -Force | Out-Null
-          tar -xf .\windows-codex\dist\Codex-26.1111.21308-win-x64-portable.zip -C C:\CodexZipTest
+          tar -xf .\windows-codex\dist\Codex-26.1209.32027-win-x64-portable.zip -C C:\CodexZipTest
           if ($LASTEXITCODE -ne 0) { throw 'ZIP extraction failed' }
           $output = pwsh -NoLogo -NoProfile -File .\windows-codex\smoke-windows-portable.ps1 -InstallRoot C:\CodexZipTest\CodexOffline 2>&1
           $output | Write-Host
@@ -50,13 +50,13 @@ jobs:
             Write-Host "::error title=Portable ZIP launch failed::$message"
             exit $LASTEXITCODE
           }
-          Write-Host '::notice title=Portable ZIP verified::Codex 26.1111.21308 loaded visible renderer content from the extracted ZIP.'
+          Write-Host '::notice title=Portable ZIP verified::Codex 26.1209.32027 loaded visible renderer content from the extracted ZIP.'
 
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: portable-zip-26.1111.21308-diagnostics
+          name: portable-zip-26.1209.32027-diagnostics
           path: |
             ${{ runner.temp }}\codex-portable-smoke\*.log
             ${{ runner.temp }}\codex-portable-smoke\*.json
